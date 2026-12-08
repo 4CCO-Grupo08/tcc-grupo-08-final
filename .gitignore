@@ -1,0 +1,8 @@
+# Ignorando pasta para datasets
+datasets
+
+# Ignorando pastas de modelos
+cnn/modelos
+mlp/modelos
+yolo/modelos
+haar/modelos
