@@ -263,7 +263,7 @@ Resources:
 
 # 5. Configuração do cronjob
 
-# 0/5 * * * * source {nome_do_venv}/bin/activate && python batch.py >> /tmp/crawler_to_raw.log 2>&1
+# */5 * * * * source {nome_do_venv}/bin/activate && python batch.py >> /tmp/batch.log 2>&1
 
 
 # 6. Para sair do venv:

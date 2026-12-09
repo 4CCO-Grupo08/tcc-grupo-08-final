@@ -579,6 +579,10 @@ def obter_modelo_e_referencias():
 
     return modelo, referencias
 
+def obter_referencias(modelo):
+    referencias = carregar_referencia(modelo)
+    return referencias
+
 def verificar_deteccoes_yolo(dados, imagem, modelo, referencias):
     chave_json = dados.get("Key", "")
     chave_imagem = dados.get("Key_imagem", "")

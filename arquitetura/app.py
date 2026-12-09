@@ -41,7 +41,7 @@ nas referências presentes na pasta /missing_database/child.
 def detect_yolo():
     global last_update_arcface, model_arcface, refs_arcface
     if last_update_arcface - datetime.datetime.now() > datetime.timedelta(seconds=300):
-        model_arcface, refs_arcface = arcface_s3_ajustado.obter_modelo_e_referencias()
+        refs_arcface = arcface_s3_ajustado.obter_referencias(model_arcface)
         last_update_arcface = datetime.datetime.now()
 
     try:
