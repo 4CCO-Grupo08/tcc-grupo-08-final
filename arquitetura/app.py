@@ -23,7 +23,8 @@ s3 = session.resource(u's3')
 
 model_yolo = YOLO("yolo_sgd_best.pt")
 
-model_arcface, refs_arcface = arcface_s3_ajustado.obter_modelo_e_referencias()
+model_arcface = arcface_s3_ajustado.obter_modelo()
+refs_arcface = None
 
 last_update_arcface = datetime.datetime.now()
 
@@ -40,8 +41,11 @@ nas referências presentes na pasta /missing_database/child.
 @cross_origin(supports_credentials=True)
 def detect_yolo():
     global last_update_arcface, model_arcface, refs_arcface
-    if last_update_arcface - datetime.datetime.now() > datetime.timedelta(seconds=300):
-        refs_arcface = arcface_s3_ajustado.obter_referencias(model_arcface)
+    if datetime.datetime.now() - last_update_arcface > datetime.timedelta(seconds=300):
+        try:
+            refs_arcface = arcface_s3_ajustado.obter_referencias(model_arcface)
+        except Exception as e:
+            refs_arcface = None
         last_update_arcface = datetime.datetime.now()
 
     try:
@@ -87,11 +91,12 @@ def detect_yolo():
         key_imagem = key_start + 'images/' + id + '.{im_format}'.format(im_format=imagem_original.format)
         key_dados = key_start + 'deteccoes/' + id + '.json'
 
-        results_arcface = arcface_s3_ajustado.verificar_deteccoes_yolo({"boxes": final_boxes, "Key": key_dados, "Key_imagem": key_imagem}, imagem_original, model_arcface, refs_arcface)
-        
-        for i in range(len(final_boxes)):
-            if results_arcface[i]['arcface_status'] == 'MATCH':
-                final_boxes[i]['category'] = 'Missing'
+        if refs_arcface != None:
+            results_arcface = arcface_s3_ajustado.verificar_deteccoes_yolo({"boxes": final_boxes, "Key": key_dados, "Key_imagem": key_imagem}, imagem_original, model_arcface, refs_arcface)
+            
+            for i in range(len(final_boxes)):
+                if results_arcface[i]['arcface_status'] == 'MATCH':
+                    final_boxes[i]['category'] = 'Missing'
         
         try:
             bucket_raw = s3.Bucket(bucket_raw_name)

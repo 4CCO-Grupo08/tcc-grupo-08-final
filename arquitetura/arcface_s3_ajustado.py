@@ -573,11 +573,9 @@ def gerar_log_matches(registros):
     )
 
 
-def obter_modelo_e_referencias():
+def obter_modelo():
     modelo = carregar_modelo()
-    referencias = carregar_referencia(modelo)
-
-    return modelo, referencias
+    return modelo
 
 def obter_referencias(modelo):
     referencias = carregar_referencia(modelo)
