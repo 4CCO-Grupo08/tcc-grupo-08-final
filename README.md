@@ -1,5 +1,7 @@
 # tcc-grupo-08-final
-Repositório para projeto de TCC: Abordagem Experimental para Identificação Infantil: Reconhecimento Facial no Contexto de Desaparecimentos
+Repositório para projeto de TCC - 4CCO - 2026 - Grupo 08 - São Paulo Tech School
+
+### Abordagem Experimental para Identificação Infantil: Reconhecimento Facial no Contexto de Desaparecimentos
 
 Este repositório contém modelos treinados e arquivos para deploy de back-end do sistema em nuvem AWS para execução do projeto, e MVP de front-end para execução em conjunto com o back-end.
 
