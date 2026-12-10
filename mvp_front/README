@@ -1,0 +1,5 @@
+Para carregar as dashboards abra o terminal e rode o comando: 
+
+python -m http.server
+
+Aí é só acessar: http://localhost:8000/
